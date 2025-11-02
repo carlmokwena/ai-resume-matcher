@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Matcher</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>AI Resume Matcher</h1>
+    <p>Compare your resume with a job description and get a match score!</p>
+    <form method="POST">
+      <label>Job Description:</label>
+      <textarea name="job" placeholder="Paste job description here..." required></textarea>
+
+      <label>Your Resume Text:</label>
+      <textarea name="resume" placeholder="Paste your resume text here..." required></textarea>
+
+      <button type="submit">Check Match</button>
+    </form>
+
+    {% if score is not none %}
+      <div class="result">
+        <h2>Match Score: <span>{{ score }}%</span></h2>
+        {% if score >= 70 %}
+          <p class="good">🔥 Strong match! You’re a great fit.</p>
+        {% elif score >= 40 %}
+          <p class="medium">⚡ Decent match. Could improve your keywords.</p>
+        {% else %}
+          <p class="bad">💭 Weak match. Try adjusting your CV keywords.</p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
